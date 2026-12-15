@@ -178,7 +178,7 @@ dummy); Touch of Death sticking on some target dummies is a dummy quirk, the own
 Possible next work, only if the owner asks: Windwalker glow rules (Combo Breaker, Rushing Wind Kick) need sims
 first; Devastation's remaining gap is hidden-buff timing (judged not fixable), plus the tier-set Azure Sweep
 timing (needs a log with the set); next class audit (Elemental Shaman suggested once the owner has a level 90).
-Owner preference: nothing goes to GitHub until a spec is finished in review; test zips in chat. Builds for testing: the rankings page's "Best for optimal rotation" builds. Mistweaver: looked at in 0.25.1–0.25.2 (spec support for debug logs); the highlight's damage rotation is fine and it never heals, so on hold (owner). Next class: owner's choice. Then the next class; healers
+Owner preference (Dec 15 2026): no spec-review hold; push and merge once the tests pass; test zips in chat. Builds for testing: the rankings page's "Best for optimal rotation" builds. Mistweaver: looked at in 0.25.1–0.25.2 (spec support for debug logs); the highlight's damage rotation is fine and it never heals, so on hold (owner). Next class: owner's choice. Then the next class; healers
 only Mistweaver and Discipline, last.
 
 ## How Blood was done (template for a deep dive)
