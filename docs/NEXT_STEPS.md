@@ -5,14 +5,16 @@ conversation. Current addon version: **0.27.17** (v0.27.17 release on CurseForge
 
 ## Where things stand
 
-* **Addon:** Blood, Frost and Unholy Death Knight. Next-cast icon (Assisted Highlight suggestion with
+* **Addon:** Death Knight (Blood, Frost, Unholy), Evoker (Devastation, Augmentation), Monk (Windwalker,
+  Brewmaster; Mistweaver for debug logs only). Next-cast icon (Assisted Highlight suggestion with
   keybind, GCD swipe, range/resource shading, gold border = correction, blue = opener step), opener bar,
   Blood low-health Death Strike icon, optional text alerts (off), saved debug log (`/ac debug`).
   Rules live in `AssistCompanion/Rules.lua`; display, tracking and commands in `Core.lua`.
-* **Tests:** `lua5.1 tests/harness.lua AssistCompanion` (mocked WoW API, ~198 cases). CI runs them on push.
+* **Tests:** `lua5.1 tests/harness.lua AssistCompanion` (mocked WoW API, 712 cases at 0.27.17). CI runs them on push.
 * **Research:** `docs/FINDINGS.md` (per-rule evidence), `docs/HIDDEN_RESOURCES.md` (hidden resources playbook), `docs/TRIAGE.md` (phase 1, all specs), `docs/pages/` (copies of the published rankings and triage pages), `docs/talents/` (every class/spec/hero talent, mastery and racial from game data, flagged for what can affect the addon; `tools/talent_db.py`).
-* **Rankings page** (claude.ai artifact, owner's account): sortable table of highlight vs optimal DPS per
-  spec. Updated Nov 5, 2026 with the button-override corrections; a copy is in `docs/pages/`.
+* **Rankings page** (claude.ai artifact https://claude.ai/artifact/Bsb4RK7eVZd2DGZSGoABSK, owner's account,
+  version 14 at 0.27.17): sortable table of highlight vs optimal DPS per spec, plus the addon's estimate for the
+  finished specs; update it (and `docs/pages/highlight-rankings.html`) after rule changes that move a sim. Updated Nov 5, 2026 with the button-override corrections; a copy is in `docs/pages/`.
 
 **Minimap button (0.16.0):** `AssistCompanion/Minimap.lua`, no libraries (left-click options, shift-click debug log on/off (icon red while on),
 ctrl-click clear the log, right-click lock/unlock,
@@ -167,7 +169,16 @@ Evoker: done (0.21.6; Devastation and Augmentation tested in game, Devastation r
 progress: **Blood done** (0.21.7 audit: talent timings, opener, sim of all rules; 0.22–0.23: opener order fix, rank badge above the GCD swipe, Death Strike hold option; all confirmed in the owner's logs; `docs/FINDINGS.md` "Blood audit");
 to confirm in a Blood debug log: Dancing Rune Weapon / Reaper's Mark / Consumption suggested by the highlight,
 `bs=` resetting after Dancing Rune Weapon (Insatiable Blade), `vb=` growing with Death Strikes (Red Thirst).
-**Frost done in 0.24.0** (Rider opener, Chosen of Frostbrood Breath window, rules sim; to confirm in game: the Rider opener). **Unholy done in 0.25.0** (runic power rule San'layn only, rune spenders only; opener unchanged). **Death Knight finished.** **Windwalker done in 0.26.0** (Zenith / Xuen / Celestial Conduit ready, Spinning Crane Kick at 3 and over Rising Sun Kick at 4+, Dance of Chi-Ji at 1 stack via the button glow, opener; `docs/FINDINGS.md` "Windwalker audit"; 0.26.3: Spinning Crane Kick over Rising Sun Kick at 4+ targets only with 4+ chi. 0.26.2: enemies counted within Fists of Fury range (8 yd). 0.26.1: charge counts no longer reset by SPELLS_CHANGED in combat (Zenith shown on cooldown); confirmed in the owner's Shado-Pan log: Dance of Chi-Ji glow (`glow=y`, readable spell ID), opener, chi readable; to confirm: `zen=` charges after the fix, Celestial Conduit shown after Xuen and which button casts it). **Windwalker finished (0.26.3, CurseForge v0.26.3-beta1).** **Brewmaster finished (0.27.7, CurseForge v0.27.7-beta1):** brews, Niuzao, Blackout Combo on 3+, energy for Keg Smash, opener; to confirm in a debug log: brew charge counts (`pb=` `cb=`) against the buttons, `keg=` showing Empty the Cellar, `combo=`. Owner preference: nothing goes to GitHub until a spec is finished in review; test zips in chat. Builds for testing: the rankings page's "Best for optimal rotation" builds. Mistweaver: looked at in 0.25.1–0.25.2 (spec support for debug logs); the highlight's damage rotation is fine and it never heals, so on hold (owner). Next class: owner's choice. Then the next class; healers
+**Frost done in 0.24.0** (Rider opener, Chosen of Frostbrood Breath window, rules sim; to confirm in game: the Rider opener). **Unholy done in 0.25.0** (runic power rule San'layn only, rune spenders only; opener unchanged). **Death Knight finished.** **Windwalker done in 0.26.0** (Zenith / Xuen / Celestial Conduit ready, Spinning Crane Kick at 3 and over Rising Sun Kick at 4+, Dance of Chi-Ji at 1 stack via the button glow, opener; `docs/FINDINGS.md` "Windwalker audit"; 0.26.3: Spinning Crane Kick over Rising Sun Kick at 4+ targets only with 4+ chi. 0.26.2: enemies counted within Fists of Fury range (8 yd). 0.26.1: charge counts no longer reset by SPELLS_CHANGED in combat (Zenith shown on cooldown); confirmed in the owner's Shado-Pan log: Dance of Chi-Ji glow (`glow=y`, readable spell ID), opener, chi readable; to confirm: `zen=` charges after the fix, Celestial Conduit shown after Xuen and which button casts it). **Windwalker finished (0.26.3, CurseForge v0.26.3-beta1).** **Brewmaster finished (0.27.7, CurseForge v0.27.7-beta1):** brews, Niuzao, Blackout Combo on 3+, energy for Keg Smash, opener; to confirm in a debug log: brew charge counts (`pb=` `cb=`) against the buttons, `keg=` showing Empty the Cellar, `combo=`. **Follow-ups after the class audits (0.27.13–0.27.17, Nov 13 2026, details in `docs/FINDINGS.md`):** Unholy
+Festering Scythe uptime rule `fescythe` (+8% Rider, confirmed in game); Windwalker MID2 4-piece rule
+`unbrokenrhythm` (owner lacks the set: `ur=4pc` case unconfirmed); Devastation single-target Scalecommander
+order fixes `devmass1` / `devunbound1` (+2.4%, confirmed in game); opener no longer restarts on a short combat
+drop. A Touch of Death filler rule was tried and reverted (it looped Tiger Palm / Blackout Kick on a single
+dummy); Touch of Death sticking on some target dummies is a dummy quirk, the owner said to ignore it.
+Possible next work, only if the owner asks: Windwalker glow rules (Combo Breaker, Rushing Wind Kick) need sims
+first; Devastation's remaining gap is hidden-buff timing (judged not fixable), plus the tier-set Azure Sweep
+timing (needs a log with the set); next class audit (Elemental Shaman suggested once the owner has a level 90).
+Owner preference: nothing goes to GitHub until a spec is finished in review; test zips in chat. Builds for testing: the rankings page's "Best for optimal rotation" builds. Mistweaver: looked at in 0.25.1–0.25.2 (spec support for debug logs); the highlight's damage rotation is fine and it never heals, so on hold (owner). Next class: owner's choice. Then the next class; healers
 only Mistweaver and Discipline, last.
 
 ## How Blood was done (template for a deep dive)
@@ -198,8 +209,8 @@ only Mistweaver and Discipline, last.
   `CHANGELOG.md`, bump `## Version:` in the TOC, merge, then start the release workflow
   (`-beta1` / `-alpha1` suffix = beta / alpha file). **Owner, Nov 13 2026: from v0.27.17 on, every CurseForge
   upload is a release build: tag `vX.Y.Z` with no suffix.** Only publish when the owner asks. Claude sessions can't push tags (pushes are limited to the
-  session branch), so trigger `release.yml` with `workflow_dispatch` (GitHub MCP `actions_run_trigger`, input
-  `tag`, ref `main`); the job creates and pushes the tag itself. Pushing a `v*` tag by hand also works. `.github/workflows/release.yml` checks the tag matches the
+  session branch), so trigger `release.yml` with `workflow_dispatch` (the GitHub MCP tools are retired: use
+  `gh api repos/Quillfred/AssistCompanion/actions/workflows/release.yml/dispatches -X POST -f ref=main -f inputs[tag]=vX.Y.Z`); the job creates and pushes the tag itself. Pushing a `v*` tag by hand also works. `.github/workflows/release.yml` checks the tag matches the
   TOC, runs the tests, and runs the BigWigs packager (`.pkgmeta` ships only the `AssistCompanion` folder) to
   upload to CurseForge (`CF_API_KEY` repository secret) and attach the zip to a GitHub release.
 * After every update to GitHub (each merge into `main`), send the owner a zip of the addon in the chat:
