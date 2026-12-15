@@ -21,9 +21,9 @@ addons can read in combat) before touching a spec. `CHANGELOG.md` has every vers
 * Short, plain explanations. Recommend one option. Sim a rule before adding it.
 * For every addon change, bump `## Version:` in the TOC, add a `CHANGELOG.md` entry, update the version line in
   `docs/NEXT_STEPS.md`, and add tests.
-* While a spec is in review, nothing goes to GitHub. Test zips go in the chat. Push and merge only when the
-  owner says the spec is finished.
-* Handle all pull requests yourself: push to the session branch, open the PR into `main`, wait for CI, merge.
+* Test zips go in the chat. There is no hold while a spec is in review: push and merge once the tests pass.
+* Handle all pull requests yourself: one branch per task, `claude/assistcompanion-<topic>`, open the PR into
+  `main`, wait for CI, squash-merge, delete the branch.
   After each merge that changes `AssistCompanion/`, send the zip (`AssistCompanion-<version>.zip`, folder at the
   top level).
 * GitHub goes through `gh api` REST (the GitHub MCP tools and GraphQL porcelain don't work). If pushes fail, say
