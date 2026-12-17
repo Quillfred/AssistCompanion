@@ -200,7 +200,7 @@ local function buildGeneral()
     function() return db().scale end,
     function(v) db().scale = v; C.layoutAll() end, 0.05, 0.5, 2.5, "%.2f"), 16)
   place(cycler("Strata", "The layer the icons, opener bar and text box draw on. Higher draws over more of the UI "
-      .. "(HIGH: over action bars, under dialogs and tooltips).", ns.STRATA,
+      .. "(MEDIUM: the game's windows' layer; HIGH: over action bars and windows, under dialogs and tooltips).", ns.STRATA,
     function() return db().strata end,
     function(v) db().strata = v; C.layoutAll() end), 16)
   local test = button("Show a test icon", 150, function() cmd("test") end)

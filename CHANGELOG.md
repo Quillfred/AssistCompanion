@@ -1,5 +1,9 @@
 # Assist Companion
 
+## 0.27.18
+
+* **Strata: MEDIUM by default** (was HIGH; owner's choice). MEDIUM is the layer the game's own windows use, so the icons, opener bar and text box now share it with them. Some windows and action bars may draw over the icons. New installs get MEDIUM. A saved setting is kept, so existing players stay on whatever they had (HIGH unless changed): use `/ac strata medium` or the Strata option to switch. HIGH is still available.
+
 ## 0.27.17
 
 * Opener: a finished opener no longer restarts during a short combat drop. Owner's 0.27.16 Devastation log: combat dropped for 0.3 s and the opener came back at Living Flame, then skipped steps that were on cooldown. The "idle out of combat" reset now waits while a combat drop could still be the same fight (6 s); a real end of fight resets it as before.
