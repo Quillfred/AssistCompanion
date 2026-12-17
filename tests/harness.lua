@@ -175,7 +175,7 @@ local function expect(label, want, got)
   else fail = fail + 1; print(("FAIL  %s: wanted %s, got %s"):format(label, tostring(want), tostring(got))) end
 end
 
-expect("Display: strata is HIGH", "HIGH", display.strata)
+expect("Display: strata is MEDIUM", "MEDIUM", display.strata)
 expect("Display: frame level is high", 9000, display.level)
 
 -- UNHOLY -----------------------------------------------------------------
@@ -318,9 +318,9 @@ combat(false); state.overrides = {}
 expect("Defaults: text alerts off", false, expect_default_text)
 expect("Defaults: icon size 48", 48, expect_default_size)
 expect("Next icon: 48px", 48, nf.icon.size[1])
-expect("Next icon: HIGH strata", "HIGH", nf.strata)
-expect("Opener bar: HIGH strata", "HIGH", AssistCompanionOpener.strata)
-expect("Low-health icon: HIGH strata", "HIGH", AssistCompanionHealth.strata)
+expect("Next icon: MEDIUM strata", "MEDIUM", nf.strata)
+expect("Opener bar: MEDIUM strata", "MEDIUM", AssistCompanionOpener.strata)
+expect("Low-health icon: MEDIUM strata", "MEDIUM", AssistCompanionHealth.strata)
 function GetBindingKey(cmd)
   local map = { ACTIONBUTTON3 = "F", MULTIACTIONBAR1BUTTON2 = "SHIFT-2" }
   return map[cmd]
@@ -1061,11 +1061,11 @@ expect("Options: checking it locks again", true, AssistCompanionDB.locked)
 -- strata option (owner's request): menu, slash command, all frames follow
 local strataRow
 for _, w in ipairs(ns.optionsWidgets) do if w.label and w.label.text == "Strata" then strataRow = w end end
-expect("Strata: in the options menu, HIGH by default", "HIGH", strataRow and strataRow.value.text)
+expect("Strata: in the options menu, MEDIUM by default", "MEDIUM", strataRow and strataRow.value.text)
 strataRow.minus:Click()
-expect("Strata: < steps down to MEDIUM", "MEDIUM", AssistCompanionDB.strata)
-expect("Strata: the next-cast icon follows", "MEDIUM", nf.strata)
-expect("Strata: ...and the opener bar, low-health icon and text box", "MEDIUM/MEDIUM/MEDIUM",
+expect("Strata: < steps down to LOW", "LOW", AssistCompanionDB.strata)
+expect("Strata: the next-cast icon follows", "LOW", nf.strata)
+expect("Strata: ...and the opener bar, low-health icon and text box", "LOW/LOW/LOW",
   AssistCompanionOpener.strata .. "/" .. AssistCompanionHealth.strata .. "/" .. display.strata)
 SlashCmdList.ASSISTCOMPANION("strata full screen dialog")
 expect("Strata: /ac strata with spaces", "FULLSCREEN_DIALOG", nf.strata)
@@ -1075,8 +1075,8 @@ expect("Strata: an unknown name is ignored", "FULLSCREEN_DIALOG", AssistCompanio
 for _ = 1, 10 do strataRow.plus:Click() end
 expect("Strata: > stops at TOOLTIP", "TOOLTIP", AssistCompanionDB.strata)
 AssistCompanionDB.strata = "BOGUS"; events.scripts.OnEvent(events, "UPDATE_BINDINGS"); SlashCmdList.ASSISTCOMPANION("lock")
-expect("Strata: a bad saved value falls back to HIGH", "HIGH", nf.strata)
-SlashCmdList.ASSISTCOMPANION("strata high")
+expect("Strata: a bad saved value falls back to MEDIUM", "MEDIUM", nf.strata)
+SlashCmdList.ASSISTCOMPANION("strata medium")
 local size = AssistCompanionDB.iconSize
 for _, w in ipairs(ns.optionsWidgets) do if w.label and w.label.text == "Icon size" then w.plus:Click() end end
 expect("Options: icon size + button", size + 4, AssistCompanionDB.iconSize)

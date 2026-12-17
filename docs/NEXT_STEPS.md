@@ -1,7 +1,7 @@
 # Next steps (hand-off)
 
 Written at the end of a long working session so a fresh session can pick up without the old
-conversation. Current addon version: **0.27.17** (v0.27.17 release on CurseForge) (see `AssistCompanion/AssistCompanion.toc`).
+conversation. Current addon version: **0.27.18** (not released; v0.27.17 is the latest on CurseForge) (see `AssistCompanion/AssistCompanion.toc`).
 
 ## Where things stand
 

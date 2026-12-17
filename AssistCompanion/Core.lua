@@ -14,7 +14,7 @@ local DEFAULTS = {
   scale = 1.0,
   locked = true,
   iconSize = 48,           -- next-cast icon size in pixels
-  strata = "HIGH",         -- frame strata of the icons, opener bar and text box (ns.STRATA)
+  strata = "MEDIUM",       -- frame strata of the icons, opener bar and text box (ns.STRATA)
   nextIcon = true,         -- show the next-cast icon
   showMode = "always",     -- next-cast icon: "always", "target" (in combat or enemy targeted), "combat"
   showWhenDead = false,    -- keep everything on screen while dead or a ghost
@@ -650,9 +650,10 @@ end
 local function makeMovable(f, pointKey)
   f:SetMovable(true)
   f:SetClampedToScreen(true)
-  -- Strata from the settings (placeFrame); HIGH by default: above the action bars and most of the
+  -- Strata from the settings (placeFrame); MEDIUM by default (0.27.18, owner's choice): the game's
+  -- own windows' layer, so they trade places with ours. Set HIGH to stay over action bars and panels.
   -- UI, below dialogs, menus and tooltips. A high frame level keeps it above others on that layer.
-  f:SetFrameStrata("HIGH")
+  f:SetFrameStrata("MEDIUM")
   f:SetFrameLevel(9000)
   f:SetToplevel(true)
   f:SetScript("OnMouseDown", function(self, button)
@@ -677,7 +678,7 @@ local function validStrata(s)
 end
 
 local function placeFrame(f, pointKey)
-  f:SetFrameStrata(validStrata(db.strata) or "HIGH")
+  f:SetFrameStrata(validStrata(db.strata) or "MEDIUM")
   f:SetFrameLevel(9000)
   f:ClearAllPoints()
   local p = db[pointKey]
