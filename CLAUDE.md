@@ -12,6 +12,9 @@ addons can read in combat) before touching a spec. `CHANGELOG.md` has every vers
   panel in `Options.lua`, and the minimap button in `Minimap.lua`.
 * `tests/harness.lua` holds the tests (mocked WoW API): `lua5.1 tests/harness.lua AssistCompanion`. If Lua is
   missing, run `apt-get install -y lua5.1`.
+* Lint + retail API check: `luacheck .` (`apt-get install -y lua-check`; see `tests/lint/README.md`). Must print
+  0 warnings. A game global it calls undefined is not in the retail annotations: check the retail client before
+  whitelisting it in `.luacheckrc`. CI (`test.yml`) runs it with the tests on every push and PR.
 * `tools/` has the SimC sim scripts (rules sims per spec; see `tools/README.md`). SimC must be rebuilt in a fresh
   container (see NEXT_STEPS).
 * `docs/pages/` holds copies of the published claude.ai pages (rankings, triage).

@@ -560,7 +560,7 @@ local function scanButtonHotkeys()
   wipe(hotkeyText)
   local f = EnumerateFrames()
   while f do
-    local ok, slot = pcall(function()
+    local _, slot = pcall(function()
       local a = f.action
       if type(a) ~= "number" and f.GetAttribute then a = f:GetAttribute("action") end
       return a

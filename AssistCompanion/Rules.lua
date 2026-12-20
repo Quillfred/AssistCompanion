@@ -216,17 +216,6 @@ local function pillarDuration(ctx, pillar)
 end
 
 -- Unholy rune spenders the highlight prefers over spending runic power.
--- Whatever currently sits on the Scourge Strike button (Clawing Shadows, Vampiric Strike, ...)
--- is added at runtime via ctx.override, so those IDs don't need to be hard-coded.
-local function isRuneSpender(ctx, id)
-  if not id then return false end
-  if id == S.SCOURGE_STRIKE or id == S.FESTERING_STRIKE or id == S.PUTREFY or id == S.SOUL_REAPER then
-    return true
-  end
-  local onScourgeButton = ctx.override(S.SCOURGE_STRIKE)
-  return onScourgeButton ~= nil and id == onScourgeButton
-end
-
 -- Unholy runic power rule (0.25.0, from the Unholy audit sims): San'layn only, and only in place of the
 -- basic rune spenders: Scourge Strike / Festering Strike and what their buttons cast (Vampiric Strike,
 -- Festering Scythe). Rider lost 0.3-1.3% with it at any threshold; San'layn gains 0.1-2.8%, more when it
@@ -613,7 +602,7 @@ end
 -- session: timed from that cast with the speed-ups above (in combat the game's reads are hidden or
 -- wrong; out of combat we take the game's read of the ID you cast). Before that: the game's read of
 -- the spell on your button.
-local function cooldownLeft(ctx, ids, cooldown, isEmpower)
+local function cooldownLeftOfIds(ctx, ids, cooldown, isEmpower)
   local last, castId = lastOfIds(ctx, ids)
   if not last then
     local onButton = (ctx.override and ctx.override(ids[1])) or ids[1]
@@ -631,7 +620,7 @@ local function cooldownLeft(ctx, ids, cooldown, isEmpower)
   if isEmpower and tal.instability then recovered = recovered + INSTABILITY_AVG end
   return math.max(0, cooldown * cdScale() - recovered)
 end
-ns.augCooldownLeft = cooldownLeft
+ns.augCooldownLeft = cooldownLeftOfIds
 
 -- Time Skip and Temporal Burst speed up every cooldown, so the cooldown-ready rules (Breath of Eons,
 -- Tip the Scales, Time Skip) use them too.
@@ -887,8 +876,8 @@ local tipRule = {
     -- should go out inside Ebon Might (owner's log: shown at the pull while Prescience was asked for).
     if ctx.next == S.PRESCIENCE or ctx.next == S.EBON_MIGHT then return end
     if tipCooldownLeft(ctx) > 0 then return end
-    local fbSoon = FIRE_BREATHS[ctx.next] or cooldownLeft(ctx, FIRE_BREATH_IDS, FIRE_BREATH_COOLDOWN, true) <= GCD
-    local upSoon = UPHEAVALS[ctx.next] or cooldownLeft(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true) <= GCD
+    local fbSoon = FIRE_BREATHS[ctx.next] or cooldownLeftOfIds(ctx, FIRE_BREATH_IDS, FIRE_BREATH_COOLDOWN, true) <= GCD
+    local upSoon = UPHEAVALS[ctx.next] or cooldownLeftOfIds(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true) <= GCD
     if not ctx.db.tipMacro then
       if FIRE_BREATHS[ctx.next] then
         return { spell = S.TIP_THE_SCALES, text = "Tip the Scales", sub = "Then Fire Breath: instant, max rank" }
@@ -918,7 +907,7 @@ ns.rules[1473] = {
       if ctx.next == S.EBON_MIGHT then return end
       local left = ebonMight.expires - ctx.now
       if left <= 0 or left > EM_REFRESH then return end -- dropped: the highlight asks for it itself
-      if cooldownLeft(ctx, EBON_MIGHT_IDS, EM_COOLDOWN) > 0 then return end
+      if cooldownLeftOfIds(ctx, EBON_MIGHT_IDS, EM_COOLDOWN) > 0 then return end
       return { spell = S.EBON_MIGHT, text = "Refresh Ebon Might", sub = ("About %.0fs left"):format(left) }
     end,
   },
@@ -935,7 +924,7 @@ ns.rules[1473] = {
       if not EMPOWERS[ctx.next] then return end
       -- Only while it's still on cooldown: once it's ready, the highlight asks for it itself if the
       -- buff is down (so if it says an empower instead, the buff is still up).
-      local cd = cooldownLeft(ctx, EBON_MIGHT_IDS, EM_COOLDOWN)
+      local cd = cooldownLeftOfIds(ctx, EBON_MIGHT_IDS, EM_COOLDOWN)
       if cd <= 0 or cd > EM_HOLD then return end
       local left = ebonMight.expires - ctx.now
       -- Still in its refresh window and back within a global cooldown: refresh it first, then the
@@ -1016,7 +1005,7 @@ ns.empowerRank = {
     if UPHEAVALS[spell] then return 1 end
     local emLeft = ebonMight.expires - ctx.now
     if emLeft > 0 and emLeft < RANK3_TIME then return 1 end -- land it inside Ebon Might
-    return cooldownLeft(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true) <= UPHEAVAL_SOON and 1 or 3
+    return cooldownLeftOfIds(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true) <= UPHEAVAL_SOON and 1 or 3
   end,
 }
 
@@ -1042,7 +1031,7 @@ ns.debugStatus = {
     if issecretvalue and issecretvalue(haste) then haste = nil end
     return ("em=%.1f emcd=%.1f up=%.1f x=%.2f upb=%s tip=%s tx=%.2f haste=%s emdur=%.2f crit=%.0f ts=%.0f boe=%.0f"):format(
       math.max(0, ebonMight.expires - ctx.now),
-      cooldownLeft(ctx, EBON_MIGHT_IDS, EM_COOLDOWN), cooldownLeft(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true),
+      cooldownLeftOfIds(ctx, EBON_MIGHT_IDS, EM_COOLDOWN), cooldownLeftOfIds(ctx, UPHEAVAL_IDS, UPHEAVAL_COOLDOWN, true),
       aug.empowerFactor, tostring(ctx.override(S.UPHEAVAL)),
       waiting and "w" or ("%.1f"):format(ns.augTip.cooldownLeft(ctx)), aug.tipFactor,
       type(haste) == "number" and ("%.1f"):format(haste) or "?", emMod.duration, emMod.crit * 100,
