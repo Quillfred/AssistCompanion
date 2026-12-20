@@ -14,17 +14,23 @@ on:
         description: "Tag to create on main and release, e.g. v0.13.0 or v0.14.0-beta1"
         required: true
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create the tag and the GitHub release
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 # zizmor: ignore[artipacked] the job pushes the release tag with these credentials; it uploads no artifacts
         with:
+          persist-credentials: true
           ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
           fetch-depth: 0 # the packager reads tags and history
 
@@ -60,7 +66,7 @@ jobs:
           git push origin "$TAG"
 
       - name: Package and upload
-        uses: BigWigsMods/packager@v2
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_KEY }}
           GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
