@@ -1,5 +1,10 @@
 # Assist Companion
 
+## 0.27.19
+
+* No change in game. `luacheck .` now lints the code and checks that every game function it calls exists on retail (Ketho's vscode-wow-api annotations, under `tests/lint/`); GitHub runs it with the tests on every push and pull request.
+* Lint clean-up only: an unused rule helper (`isRuneSpender`) removed, and the Augmentation cooldown helper that takes a list of spell IDs renamed `cooldownLeftOfIds`, so it no longer shares its name with the one-spell `cooldownLeft` defined later in Rules.lua.
+
 ## 0.27.18
 
 * **Strata: MEDIUM by default** (was HIGH; owner's choice). MEDIUM is the layer the game's own windows use, so the icons, opener bar and text box now share it with them. Some windows and action bars may draw over the icons. New installs get MEDIUM. A saved setting is kept, so existing players stay on whatever they had (HIGH unless changed): use `/ac strata medium` or the Strata option to switch. HIGH is still available.
