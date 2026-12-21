@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: Assist Companion
 ## Notes: Shows the Assisted Highlight suggestion as one icon with a keybind, corrected where Blizzard's rules are wrong, plus an opener bar. Blood, Frost and Unholy Death Knight, Devastation and Augmentation Evoker, Brewmaster and Windwalker Monk, Mistweaver Monk (in progress).
 ## Author: Quillfred
